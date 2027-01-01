@@ -744,6 +744,47 @@ h1.cover-title{
   display:flex; align-items:center; justify-content:center; padding:6px 10px;
 }
 
+/* Waste Management & Recycling Portal (featured flagship preview) */
+.pv-waste{ background:linear-gradient(155deg,#eef7f0,#d8ecdd); }
+.waste-layout{ display:flex; gap:10px; flex:1; }
+.waste-map{
+  flex:1.15; background:#fff; border-radius:8px; border:1px solid rgba(47,125,68,0.18);
+  position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center;
+}
+.waste-map svg{ width:100%; height:100%; }
+.waste-roles{
+  flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:5px;
+}
+.waste-role-row{
+  background:#fff; border-radius:7px; padding:4px 8px;
+  font-size:0.66rem; font-weight:700; color:#2b5d38;
+  border:1px solid rgba(47,125,68,0.15);
+  display:flex; align-items:center; justify-content:space-between;
+}
+.waste-stage{
+  font-family:var(--mono); font-size:0.62rem; color:#2f7d44;
+  background:#e6f4ea; padding:2px 6px; border-radius:100px;
+}
+
+/* Full-width Featured Flagship Card (keeps 6 cards below in a clean 3x2 grid) */
+.project-card.featured{
+  grid-column:1 / -1;
+  display:grid; grid-template-columns:1.05fr 1.25fr; gap:28px; align-items:center;
+  padding:22px 26px;
+}
+.project-card.featured .preview{ height:200px; margin-bottom:0; }
+.project-card.featured .featured-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  font-family:var(--mono); font-size:0.72rem; font-weight:600;
+  color:#246335; background:#e3f3e7; border:1px solid rgba(47,125,68,0.25);
+  padding:3px 10px; border-radius:100px; margin-bottom:10px; width:fit-content;
+}
+[data-theme="dark"] .project-card.featured .featured-badge{
+  color:#8fe0a3; background:rgba(122,208,143,0.16); border-color:rgba(122,208,143,0.35);
+}
+.project-card.featured .featured-body{ display:flex; flex-direction:column; }
+.project-card.featured .project-name{ font-size:1.45rem; }
+
 /* Dark terminal preview for C & Systems projects */
 .preview-term{ background:#2b1c14; border-color:#2b1c14; }
 .preview-term .preview-chrome{ background:#3a261b; border-bottom-color:rgba(255,255,255,0.08); }
@@ -1043,6 +1084,8 @@ footer{
   .about-copy{ grid-column:1 / -1; }
   .skills-grid{ grid-template-columns:1fr 1fr; }
   .project-grid{ grid-template-columns:repeat(2, 1fr); }
+  .project-card.featured{ grid-template-columns:1fr; gap:18px; }
+  .project-card.featured .preview{ height:176px; }
 }
 
 @media(max-width:820px){
@@ -1256,11 +1299,11 @@ footer{
           <h2 class="section-title" style="margin-bottom:18px;">MCA Student &amp; Developer</h2>
           <p class="about-lede">I like software that <em>just works</em> — no surprises, no silent failures, no "it works on my machine."</p>
           <p>I'm currently pursuing my MCA at <strong>Christ Academy Institute of Advanced Studies</strong>, Bengaluru. That program pushes me to explain <em>why</em> code behaves the way it does, not just get it to compile — it's why I chase edge cases early and treat a reliable build, not just a working demo, as the finish line.</p>
-          <p>Outside of coursework, I build things end-to-end: schema first, then backend, then the interface people actually touch. Projects like <strong>Dropout Radar</strong> and <strong>Tasty Bites</strong> started as "what if" ideas before turning into full-stack apps.</p>
+          <p>Outside of coursework, I build things end-to-end: schema first, then backend, then the interface people actually touch. Projects like my <strong>Waste Management &amp; Recycling Portal</strong>, <strong>Dropout Radar</strong>, and <strong>Tasty Bites</strong> started as "what if" ideas before turning into full-stack apps.</p>
 
           <div class="about-stats">
             <div class="about-stat">
-              <div class="about-stat-num">6</div>
+              <div class="about-stat-num">7</div>
               <div class="about-stat-label">featured projects below</div>
             </div>
             <div class="about-stat">
@@ -1346,17 +1389,22 @@ footer{
             <span class="skill-chip" style="--tilt:1deg;">Data Structures</span>
             <span class="skill-chip" style="--tilt:-1.5deg;">Algorithms</span>
             <span class="skill-chip" style="--tilt:1.5deg;">Theory of Computation</span>
-            <span class="skill-chip" style="--tilt:-1deg;">MERN Stack</span>
+            <span class="skill-chip" style="--tilt:-1deg;">React</span>
+            <span class="skill-chip" style="--tilt:1.2deg;">Node.js</span>
+            <span class="skill-chip" style="--tilt:-1deg;">Express.js</span>
             <span class="skill-chip" style="--tilt:1deg;">REST APIs</span>
+            <span class="skill-chip" style="--tilt:-1.2deg;">JWT Auth</span>
           </div>
         </div>
 
         <div class="skill-card rv d2">
           <div class="skill-group-label">Databases &amp; Tools</div>
           <div class="skill-chips">
-            <span class="skill-chip" style="--tilt:-1deg;">Oracle SQL</span>
-            <span class="skill-chip" style="--tilt:1.5deg;">ORDS</span>
-            <span class="skill-chip" style="--tilt:-1.5deg;">SQL*Plus</span>
+            <span class="skill-chip" style="--tilt:-1deg;">MongoDB</span>
+            <span class="skill-chip" style="--tilt:1.2deg;">Oracle SQL</span>
+            <span class="skill-chip" style="--tilt:-1deg;">ORDS</span>
+            <span class="skill-chip" style="--tilt:1.5deg;">SQL*Plus</span>
+            <span class="skill-chip" style="--tilt:-1.5deg;">Leaflet Maps</span>
             <span class="skill-chip" style="--tilt:1deg;">Git &amp; GitHub</span>
             <span class="skill-chip" style="--tilt:-1deg;">Netlify</span>
           </div>
@@ -1374,13 +1422,61 @@ footer{
           <h2 class="section-title rv d1">Selected work</h2>
         </div>
         <div class="filter-bar rv d1" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn active" data-filter="all">All (6)</button>
-          <button type="button" class="filter-btn" data-filter="web">Full-Stack &amp; Web (3)</button>
+          <button type="button" class="filter-btn active" data-filter="all">All (7)</button>
+          <button type="button" class="filter-btn" data-filter="web">Full-Stack &amp; Web (4)</button>
           <button type="button" class="filter-btn" data-filter="systems">C &amp; Systems (3)</button>
         </div>
       </div>
 
       <div class="project-grid">
+        <!-- Featured: Waste Management & Recycling Portal -->
+        <article class="project-card featured rv" data-cat="web" style="--tilt:0deg;--w-rot:-1.5deg;">
+          <div class="project-washi" aria-hidden="true"></div>
+          <div class="preview pv-waste" aria-hidden="true">
+            <div class="preview-chrome">
+              <span class="p-dot r"></span><span class="p-dot y"></span><span class="p-dot g"></span>
+              <span class="p-url">waste-management-portal · MERN</span>
+            </div>
+            <div class="preview-body">
+              <div class="waste-layout">
+                <div class="waste-map">
+                  <svg viewBox="0 0 180 120" fill="none">
+                    <path d="M0 32h180M0 78h180M46 0v120M124 0v120" stroke="#cde3d2" stroke-width="4"/>
+                    <path d="M18 106 L74 58 L142 36" stroke="#2f7d44" stroke-width="2" stroke-dasharray="4 4"/>
+                    <circle cx="74" cy="58" r="14" fill="rgba(47,125,68,0.16)"/>
+                    <path d="M74 42c-6 0-10 4.5-10 10 0 7.5 10 17 10 17s10-9.5 10-17c0-5.5-4-10-10-10z" fill="#2f7d44"/>
+                    <circle cx="74" cy="52" r="3.5" fill="#fff"/>
+                    <circle cx="142" cy="36" r="5" fill="#a3385d"/>
+                  </svg>
+                </div>
+                <div class="waste-roles">
+                  <div class="waste-role-row"><span>Citizen</span><span class="waste-stage">Report</span></div>
+                  <div class="waste-role-row"><span>Admin</span><span class="waste-stage">Assign</span></div>
+                  <div class="waste-role-row"><span>Collector</span><span class="waste-stage">Pickup</span></div>
+                  <div class="waste-role-row"><span>Recycler</span><span class="waste-stage">Recycled</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="featured-body">
+            <span class="featured-badge">★ Featured · Public MERN Repo</span>
+            <h3 class="project-name">Waste Management &amp; Recycling Portal</h3>
+            <p class="project-cap">Full-stack MERN platform connecting citizens, collectors, recycling centers, and admins — featuring JWT role-based auth, camera photo capture, Leaflet map pin locations, automated notifications, and Indian phone validation.</p>
+            <div class="project-tags">
+              <span class="p-tag">MongoDB</span>
+              <span class="p-tag">Express.js</span>
+              <span class="p-tag">React</span>
+              <span class="p-tag">Node.js</span>
+              <span class="p-tag">JWT</span>
+              <span class="p-tag">Leaflet</span>
+            </div>
+            <div class="project-actions">
+              <a href="https://github.com/janhavia2774/waste-management-portal" class="btn btn-primary btn-sm" target="_blank" rel="noopener">View on GitHub</a>
+              <button type="button" class="btn btn-secondary btn-sm js-details" data-project="waste">Details</button>
+            </div>
+          </div>
+        </article>
+
         <!-- 1. Expense Tracker -->
         <article class="project-card rv" data-cat="web" style="--tilt:-1.2deg;--w-rot:-3deg;">
           <div class="project-washi" aria-hidden="true"></div>
@@ -1823,8 +1919,22 @@ filterButtons.forEach(btn => {
   });
 });
 
-// Project details modal (grounded strictly in your existing project descriptions)
+// Project details modal (grounded strictly in your existing project descriptions & GitHub README)
 const PROJECT_DATA = {
+  waste: {
+    kicker: 'Featured · Full-Stack MERN',
+    title: 'Waste Management & Recycling Portal',
+    summary: 'A full-stack MERN platform connecting citizens, waste-collection staff, recycling centers, and administrators for end-to-end complaint handling, pickups, and recycling tracking.',
+    highlights: [
+      '4 role-based dashboards (Citizen, Admin, Collector, Recycling Center) secured with JWT auth.',
+      'Automated notifications on new complaints, task assignments, and status updates.',
+      'Recycling workflow tracking: Received → Sorting → Processing → Recycled, linked to pickups.',
+      'Leaflet + OpenStreetMap location picker with GPS & Google Maps directions link.',
+      'Built-in camera photo capture (JPEG resize) and Indian 10-digit mobile validation.'
+    ],
+    tags: ['MongoDB', 'Express.js', 'React (Vite)', 'Node.js', 'JWT', 'Leaflet'],
+    github: 'https://github.com/janhavia2774/waste-management-portal'
+  },
   expense: {
     kicker: 'Full-Stack & Web',
     title: 'Expense Tracker',
